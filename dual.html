@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duo Citizenship Application - ENRC</title>
+    <link rel="stylesheet" href="cssstyle.css">
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="container header-flex">
+            <div class="logo-box">
+                <img src="COATofarms.jpg" alt="Zambian Flag Logo">
+            </div>
+            <h1>Duo Citizenship Application Portal</h1>
+            <a href="index.html" class="home-btn">← Home</a>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Apply for Dual Citizenship</h2>
+            <p>Secure your dual citizenship status with Zambia.</p>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="container form-section">
+
+        <div class="form-card" id="duoFormCard"></div>
+            <h2>Application Form VII (Bestowal of Citizenship)</h2>
+            <p>Please fill in the details below to apply for duo citizenship.</p>
+
+            <!-- NOTICE BANNER -->
+            <div id="ageNotice" class="notice hidden">
+                Documents required vary based on age. Please ensure you have the appropriate documents.
+            </div>
+
+            <!-- MAIN FORM -->
+            <form id="duoForm">
+                <!-- STEP 1: Personal Information -->
+                <div class="form-step active" id="step1">
+                    <h3>Step 1: Personal Information</h3>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span style="color: var(--zm-red);">*</span></label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span style="color: var(--zm-red);">*</span></label>
+                        <input type="date" id="dob" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nationality">Current Nationality <span style="color: var(--zm-red);">*</span></label>
+                        <input type="text" id="nationality" placeholder="e.g., British, American" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="residence">Country of Residence <span style="color: var(--zm-red);">*</span></label>
+                        <input type="text" id="residence" placeholder="e.g., United Kingdom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span style="color: var(--zm-red);">*</span></label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span style="color: var(--zm-red);">*</span></label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn-primary" onclick="nextStep()">Next</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Documents and Fees -->
+                <div class="form-step" id="step2">
+                    <h3>Step 2: Supporting Documents & Fees</h3>
+
+                    <div class="notice">
+                        <strong>Fees:</strong><br> - Application Fee: R350 (or equivalent in local currency).<br> - Certificate of Bestowal Fee: R5,500 (after approval).
+                    </div>
+
+                    <div class="notice">
+                        <strong>Supporting Documents:</strong><br>
+                        <div id="docsAdult" class="hidden">
+                            - National Registration Card (NRC).<br> - Bio-data page of Zambian passport.<br> - Bio-data page of foreign passport.
+                        </div>
+                        <div id="docsMinor" class="hidden">
+                            - Birth certificate.<br> - Bio-data page of Zambian passport.<br> - Bio-data page of foreign passport.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload NRC (if applicable)</label>
+                        <div id="nrcUploadArea" class="image-upload-area" onclick="document.getElementById('nrcUpload').click()">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                            </svg>
+                            <h3>Click to Upload NRC</h3>
+                            <p>Supported formats: PDF, JPG, PNG</p>
+                            <input type="file" id="nrcUpload" accept=".pdf,.jpg,.png" style="display: none;">
+                        </div>
+                        <div id="nrcUploadPreview" class="image-preview hidden">
+                            <img id="nrcPreviewImage" src="" alt="Preview">
+                            <p id="nrcFileName"></p>
+                            <button type="button" class="btn-secondary">Remove File</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Zambian Passport Bio-data Page</label>
+                        <div id="zambianPassportUploadArea" class="image-upload-area" onclick="document.getElementById('zambianPassportUpload').click()">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                            </svg>
+                            <h3>Click to Upload Zambian Passport</h3>
+                            <p>Supported formats: PDF, JPG, PNG</p>
+                            <input type="file" id="zambianPassportUpload" accept=".pdf,.jpg,.png" style="display: none;">
+                        </div>
+                        <div id="zambianPassportPreview" class="image-preview hidden">
+                            <img id="zambianPassportPreviewImage" src="" alt="Preview">
+                            <p id="zambianPassportFileName"></p>
+                            <button type="button" class="btn-secondary">Remove File</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Foreign Passport Bio-data Page</label>
+                        <div id="foreignPassportUploadArea" class="image-upload-area" onclick="document.getElementById('foreignPassportUpload').click()">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                            </svg>
+                            <h3>Click to Upload Foreign Passport</h3>
+                            <p>Supported formats: PDF, JPG, PNG</p>
+                            <input type="file" id="foreignPassportUpload" accept=".pdf,.jpg,.png" style="display: none;">
+                        </div>
+                        <div id="foreignPassportPreview" class="image-preview hidden">
+                            <img id="foreignPassportPreviewImage" src="" alt="Preview">
+                            <p id="foreignPassportFileName"></p>
+                            <button type="button" class="btn-secondary">Remove File</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="birthCertGroup" style="display: none;">
+                        <label>Upload Birth Certificate (for applicants below 16)</label>
+                        <div id="birthCertUploadArea" class="image-upload-area" onclick="document.getElementById('birthCertUpload').click()">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                            </svg>
+                            <h3>Click to Upload Birth Certificate</h3>
+                            <p>Supported formats: PDF, JPG, PNG</p>
+                            <input type="file" id="birthCertUpload" accept=".pdf,.jpg,.png" style="display: none;">
+                        </div>
+                        <div id="birthCertPreview" class="image-preview hidden">
+                            <img id="birthCertPreviewImage" src="" alt="Preview">
+                            <p id="birthCertFileName"></p>
+                            <button type="button" class="btn-secondary">Remove File</button>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Previous</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Next</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Submission and Approval -->
+                <div class="form-step" id="step3">
+                    <h3>Step 3: Submission & Approval Process</h3>
+
+                    <div class="notice">
+                        <strong>Submission:</strong><br> Applications must be lodged in the applicant’s country of residence (e.g., through the Zambian High Commission or Embassy).
+                    </div>
+
+                    <div class="notice">
+                        <strong>Approval Process:</strong><br> - The Citizenship Board reviews the application.<br> - If approved, a Letter of Approval is issued.<br> - Applicant must then take an Oath of Allegiance and pay the certificate fee.
+                    </div>
+
+                    <div class="form-group">
+                        <label for="declaration">Declaration <span style="color: var(--zm-red);">*</span></label>
+                        <textarea id="declaration" rows="4" placeholder="I declare that all information provided is true and accurate..." required></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Previous</button>
+                        <button type="submit" class="btn-primary">Submit Application</button>
+                    </div>
+                </div>
+
+                <!-- CONFIRMATION -->
+                <div id="confirmation" class="confirmation-message hidden">
+                    <h3>Application Submitted!</h3>
+                    <p>Your duo citizenship application has been submitted successfully.</p>
+                    <p id="refNumber">Reference Number: DUO-2026-XXXXX</p>
+                    <p>Please check your email for further instructions.</p>
+                    <button type="button" class="btn-primary" onclick="finish()">Return to Home</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>© 2026 ENRC Zambia | All Rights Reserved</p>
+    </footer>
+
+    <script src="scrpt.js"></script>
+</body>
+
+</html>

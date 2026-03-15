@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NRC Report - Lost or Stolen</title>
+    <link rel="stylesheet" href="cssstyle.css">
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="container header-flex">
+            <div class="logo-box">
+                <img src="COATofarms.jpg" alt="Zambian Flag Logo">
+            </div>
+            <h1>NRC Report Portal</h1>
+            <a href="index.html" class="home-btn">← Home</a>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="container form-section">
+
+        <div class="form-card" id="reportFormCard"></div>
+            <form id="reportForm">
+                <h2>Lost / Stolen NRC Report</h2>
+
+                <div class="form-group">
+                    <label for="reportName">Full Name <span style="color: var(--zm-red);">*</span></label>
+                    <input type="text" id="reportName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reportNrc">NRC Number <span style="color: var(--zm-red);">*</span></label>
+                    <input type="text" id="reportNrc" placeholder="Enter your NRC number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reportCategory">Status <span style="color: var(--zm-red);">*</span></label>
+                    <select id="reportCategory" required>
+                        <option value="">-- Select Status --</option>
+                        <option value="Lost">Lost/Misplaced</option>
+                        <option value="Stolen">Stolen</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reportDesc">Description (optional)</label>
+                    <textarea id="reportDesc" rows="3" placeholder="Briefly explain what happened"></textarea>
+                </div>
+
+                <!-- IMAGE UPLOAD SECTION -->
+                <div class="form-group">
+                    <label>Police Report Screenshot <span style="color: var(--zm-red);">*</span></label>
+                    <div id="reportUploadArea" class="image-upload-area">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3>Drag & Drop Your File</h3>
+                        <p>or</p>
+                        <button type="button" class="btn-secondary">Browse Files</button>
+                        <p>JPG, PNG (Max 5MB)</p>
+                        <input type="file" id="reportInput" accept="image/jpeg,image/png" style="display: none;">
+                    </div>
+
+                    <div id="reportPreview" class="image-preview hidden">
+                        <img id="reportImage" src="" alt="Preview">
+                        <p id="reportFileName"></p>
+                        <button type="button" class="btn-secondary" id="removeReportBtn">Remove File</button>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="reportSubmit" class="btn-submit">Submit Report</button>
+                </div>
+            </form>
+
+            <div id="reportConfirmation" class="confirmation-message hidden">
+                <h3>✓ Report Submitted</h3>
+                <p>Your report has been recorded. We will contact you if further information is required.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>© 2026 ENRC Zambia | All Rights Reserved</p>
+    </footer>
+
+    <script src="scrpt.js"></script>
+    <script>
+        // Initialize file upload handler for report form
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeFileUpload('reportUploadArea', 'reportInput', 'reportPreview', {
+                imageId: 'reportImage',
+                fileNameId: 'reportFileName'
+            });
+
+            // Handle form submission
+            const reportForm = document.getElementById('reportForm');
+            if (reportForm) {
+                reportForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById('reportName').value;
+                    const nrc = document.getElementById('reportNrc').value;
+                    const status = document.getElementById('reportCategory').value;
+                    const reportFile = getUploadedFile('reportUploadArea');
+
+                    if (!name || !nrc || !status) {
+                        alert('Please fill in all required fields.');
+                        return;
+                    }
+
+                    if (!reportFile) {
+                        alert('Please attach a police report screenshot.');
+                        return;
+                    }
+
+                    reportForm.style.display = 'none';
+                    document.getElementById('reportConfirmation').classList.remove('hidden');
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>
